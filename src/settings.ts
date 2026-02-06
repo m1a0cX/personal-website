@@ -1,22 +1,23 @@
 export const profile = {
-	fullName: 'Your Name',
+	fullName: 'Chenxuan Miao',
 	title: '',
-	institute: '',
-	author_name: '', // Author name to be highlighted in the papers section
+	institute: 'Zhejiang University',
+	author_name: 'Chenxuan Miao', // Author name to be highlighted in the papers section
 	research_areas: [
-		// { title: 'Physics', description: 'Brief description of the research interest', field: 'physics' },
+		{ title: 'Video Generation', description: 'Brief description of the research interest', field: 'physics' },
 	],
 }
 
 // Set equal to an empty string to hide the icon that you don't want to display
 export const social = {
-	email: '',
+	email: 'weiyuchoumou526@gmail.com',
 	linkedin: '',
-	x: 'https://www.x.com/',
+	x: '',
+	wechat: 'weiyuchoumou_mcx',
 	bluesky: '',
-	github: '',
+	github: 'https://github.com/m1a0cX',
 	gitlab: '',
-	scholar: '',
+	scholar: 'https://scholar.google.com/citations?user=184t8cAAAAAJ&hl=zh-CN',
 	inspire: '',
 	arxiv: '',
 	orcid: '',
@@ -34,7 +35,7 @@ export const template = {
 }
 
 export const seo = {
-	default_title: 'Astro Academia',
+	default_title: 'μ-Space',
 	default_description: 'Astro Academia is a template for academic websites.',
 	default_image: '/images/astro-academia.png',
 }

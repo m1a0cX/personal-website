@@ -4,6 +4,7 @@ export interface Experience {
   title: string;
   location?: string;
   description?: string;
+  logo?: string;
 }
 
 export interface Education {
@@ -12,6 +13,7 @@ export interface Education {
   degree: string;
   location?: string;
   description?: string;
+  logo?: string;
 }
 
 export interface Skill {
@@ -22,10 +24,16 @@ export interface Skill {
 export interface Publication {
   title: string;
   authors: string;
-  journal: string;
+  venue: string;
+  conference: string;
   time: string;
-  link?: string;
-  abstract?: string;
+
+  thumbnail?: string
+  links?: {
+    project?: string
+    paper?: string
+    code?: string
+  }
 }
 
 export function isExperience(element: Experience | Education): element is Experience {

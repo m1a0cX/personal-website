@@ -1,0 +1,104 @@
+---
+import { highlightAuthor } from "@/lib/utils";
+interface Props {
+  title: string;
+  authors: string;
+  venue: string;
+  conference: string;
+  time: string;
+  thumbnail?: string;
+  links?: {
+    project?: string;
+    paper?: string;
+    code?: string;
+  };
+}
+
+const { title, authors, venue, conference, time, thumbnail, links } =
+  Astro.props;
+---
+
+<div class="flex gap-6 items-start">
+  <!-- Left: thumbnail -->
+  {
+    thumbnail && (
+      <div class="relative w-60 shrink-0">
+        <img
+          src={thumbnail}
+          alt={title}
+          class="w-full h-auto rounded-md border bg-white"
+        />
+
+        {conference && (
+          <span
+            class="absolute -top-2 -left-2 z-10
+             text-xs font-semibold px-2 py-1 rounded-md
+             bg-violet-600 text-white shadow"
+          >
+            {conference}
+          </span>
+        )}
+      </div>
+    )
+  }
+
+  <!-- Right: content -->
+  <div class="flex-1">
+    <h3 class="text-xl font-semibold mb-2 leading-snug">
+      {title}
+    </h3>
+
+    <p class="mb-1">
+      <span set:html={highlightAuthor(authors)} />
+    </p>
+
+    <p class="mb-3 opacity-80">
+      {venue}, {time}.
+    </p>
+
+    {
+      links && (
+        <div class="mt-1 flex gap-3 text-sm">
+          {links.project && (
+            <a
+              href={links.project}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-900 hover:text-gray-800 transition-colors"
+            >
+              [Project]
+            </a>
+          )}
+          {links.paper && (
+            <a
+              href={links.paper}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-900 hover:text-gray-800 transition-colors"
+            >
+              [Paper]
+            </a>
+          )}
+          {links.code && (
+            <a
+              href={links.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-900 hover:text-gray-800 transition-colors"
+            >
+              [Code]
+            </a>
+          )}
+        </div>
+      )
+    }
+
+    <!-- {links && (
+      <div class="flex gap-3 text-sm">
+        {links.project && <a href={links.project} class="link">[Project]</a>}
+        {links.paper && <a href={links.paper} class="link">[Paper]</a>}
+        {links.code && <a href={links.code} class="link">[Code]</a>}
+      </div>
+    )} -->
+  </div>
+</div>
