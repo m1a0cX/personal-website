@@ -21,22 +21,16 @@ const { elements } = Astro.props;
           </>
         ) : (
           <>
-            <a
-              href={element.links as string}
-              class="block hover:text-accent transition-colors duration-200"
-              target="_blank"
-            >
-              <h3 class="text-lg font-bold mb-2">
-                <a
-                  href={element.links?.paper}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hover:text-accent transition-colors"
-                >
-                  {element.title}
-                </a>
-              </h3>
-            </a>
+            <h3 class="text-xl font-semibold mb-2">
+              <a
+                href={element.links?.paper}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition-colors"
+              >
+                {element.title}
+              </a>
+            </h3>
             <p class="text-base mb-2">
               <span class="font-medium">Authors:</span>{" "}
               <span set:html={highlightAuthor(element.authors as string)} />

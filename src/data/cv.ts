@@ -1,3 +1,7 @@
+import hkuLogo from '@/assets/HKU_logo.jpg'
+import zjuLogo from '@/assets/zju_logo.jpg'
+import tongyiLogo from '@/assets/tongyi_logo.jpeg'
+
 export const experiences = [
 	{
 		company: 'Tongyi Lab, Alibaba Group',
@@ -5,7 +9,7 @@ export const experiences = [
 		title: 'Research Intern',
 		location: '',
 		description: '',
-		logo: "src/assets/tongyi_logo.jpeg"
+		logo: tongyiLogo.src
 	},
 	// {
 	// 	company: 'Radium Institute (Institut du Radium)',
@@ -23,7 +27,7 @@ export const education = [
 		degree: 'Bachelor of Engineering',
 		location: 'Hangzhou, China',
 		description: '',
-		logo:"src/assets/zju_logo.jpg"
+		logo:zjuLogo.src
 	},
 	{
 		school: 'The University of Hong Kong',
@@ -31,7 +35,7 @@ export const education = [
 		degree: 'Doctor of Philosophy',
 		location: 'Hong Kong SAR, China',
 		description: '',
-		logo:"src/assets/HKU_logo.jpg"
+		logo:hkuLogo.src
 	},
 	// {
 	// 	school: 'University of Paris',
@@ -56,12 +60,12 @@ export const skills = [
 export const publications = [
 	{
 		title: 'ROSE: Remove Objects with Side Effects in Videos',
-		authors: 'Chenxuan Miao, Yutong Feng, Jianshu Zeng, Zixiang Gao, Hantang Liu, Yunfeng Yan, Donglian Qi, Xi Chen, Bin Wang, Henshuang Zhao',
-		venue: 'Neural Information Processing Systems (NeurIPS)',
+		authors: 'Chenxuan Miao, Yutong Feng, Jianshu Zeng, Zixiang Gao, Hantang Liu, Yunfeng Yan, Donglian Qi, Xi Chen, Bin Wang, Hengshuang Zhao',
+		venue: 'Advances in Neural Information Processing Systems 38, 149140–149162',
 		conference: 'NeurIPS',
-		time: '2025',
+		time: '2026',
 
-		thumbnail: 'public/publications/rose.png',
+		thumbnail: '/publications/rose.png',
 		links: {
 			project: 'https://rose2025-inpaint.github.io/',
 			paper: 'https://arxiv.org/pdf/2508.18633.pdf',
@@ -71,11 +75,11 @@ export const publications = [
 	{
 		title: 'GenieDrive: Towards Physics-Aware Driving World Model with 4D Occupancy Guided Video Generation',
 		authors: 'Zhenya Yang, Zhe Liu, Yuxiang Lu, Liping Hou, Chenxuan Miao, Siyi Peng, Bailan Feng, Xiang Bai, Hengshuang Zhao',
-		venue: 'arXiv preprint',
-		conference: 'arXiv',
-		time: '2025',
+		venue: 'Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)',
+		conference: 'CVPR',
+		time: '2026',
 
-		thumbnail: 'public/publications/geniedrive.png',
+		thumbnail: '/publications/geniedrive.png',
 		links: {
 			project: 'https://huster-yzy.github.io/geniedrive_project_page/',
 			paper: 'https://arxiv.org/pdf/2512.12751.pdf',
@@ -85,23 +89,29 @@ export const publications = [
 	{
 		title: 'Lumen: Consistent Video Relighting and Harmonious Background Replacement with Video Generative Models',
 		authors: 'Jianshu Zeng, Yuxuan Liu, Yutong Feng, Chenxuan Miao, Zixiang Gao, Jiwang Qu, Jianzhang Zhang, Bin Wang, Kun Yuan',
-		venue: 'arXiv preprint',
+		venue: 'arXiv preprint arXiv:2508.12945',
 		conference: 'arXiv',
 		time: '2025',
 
-		thumbnail: 'public/publications/lumen.png',
+		thumbnail: '/publications/lumen.png',
 		links: {
 			project: 'https://lumen-relight.github.io/',
 			paper: 'https://arxiv.org/pdf/2508.12945.pdf',
 			code: 'https://github.com/Kunbyte-AI/Lumen',
 		},
 	},
-	// {
-	// 	title: 'The Radiation of Uranium Compounds',
-	// 	authors: 'Marie Curie',
-	// 	journal: 'Comptes Rendus de l’Académie des Sciences',
-	// 	time: '1898',
-	// 	link: '#',
-	// 	abstract: 'Early research leading to the identification of uranium’s radioactive properties.',
-	// },
+	{
+		title: 'OmniEdit-Bench: A Comprehensive Benchmark for Instruction-based Video Editing',
+		authors: 'Chenxuan Miao, Yutong Feng, Yi Lu, Yunfeng Yan, Donglian Qi, Shiwei Zhang, Yu Liu, Xi Chen, Hengshuang Zhao',
+		venue: 'arXiv preprint arXiv:2608.05049',
+		conference: 'arXiv',
+		time: '2026',
+
+		thumbnail: '/publications/omniedit-bench.webp',
+		links: {
+			project: 'https://omniedit-bench.github.io/',
+			paper: 'https://arxiv.org/pdf/2608.05049',
+			dataset: 'https://huggingface.co/datasets/OmniEdit-Bench/OmniEdit-Bench',
+		},
+	},
 ];

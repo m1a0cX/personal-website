@@ -1,9 +1,9 @@
 import rss from "@astrojs/rss";
 import { seo } from "../settings";
-import { getCollection } from "astro:content";
+import { getPosts, postUrl } from "../lib/blog";
 
 export async function GET(context) {
-    const blog = await getCollection("blog");
+    const blog = await getPosts({ includeDrafts: false });
     return rss({
         // `<title>` field in output xml
         title: seo.default_title,
@@ -18,7 +18,7 @@ export async function GET(context) {
             title: post.data.title,
             pubDate: post.data.date,
             description: post.data.excerpt,
-            link: `/blog/${post.id}`,
+            link: postUrl(post),
         })),
         // (optional) inject custom xml
         customData: `<language>en-us</language>`,

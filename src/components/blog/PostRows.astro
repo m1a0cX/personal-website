@@ -1,0 +1,21 @@
+---
+import { formatDate, postUrl, type Post } from '@/lib/blog'
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+---
+<ul>
+	{posts.map(post => (
+		<li>
+			<a href={postUrl(post)}>
+				<span>{post.data.draft && <small class="mr-2 opacity-75">Draft</small>}{post.data.title}</span>
+				<time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+			</a>
+		</li>
+	))}
+</ul>
+<style>
+	a { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; padding: .875rem 0; border-bottom: 1px solid var(--rule); }
+	span { font-size: 1.075rem; font-weight: 550; }
+	time { font-size: .9rem; color: var(--muted); }
+	a:hover { color: var(--ink); }
+</style>

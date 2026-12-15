@@ -11,7 +11,7 @@ import Arxiv from "@/assets/social-icons/arxiv.svg";
 import Orcid from "@/assets/social-icons/orcid.svg";
 import WeChat from "@/assets/social-icons/wechat.svg";
 
-import { social } from "@/settings";
+import { social, template } from "@/settings";
 
 const activeSocial = Object.keys(social).filter(
   (key) => social[key as keyof typeof social] !== "",
@@ -86,7 +86,7 @@ const calculatedContainerSize =
   {
     social.wechat !== "" && (
       <a
-        href="/wechat"
+        href={`${template.base}/wechat/`}
         target="_blank"
         class={`${calculatedContainerSize} inline-flex items-center justify-center rounded-xl hover:bg-primary/20 transition-all duration-300`}
       >

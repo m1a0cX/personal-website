@@ -1,0 +1,39 @@
+---
+import Blog from '@/layouts/Blog.astro'
+import PostRows from '@/components/blog/PostRows.astro'
+import { getPosts } from '@/lib/blog'
+
+const posts = await getPosts()
+const index = posts.map(({ data }) => [data.title, data.excerpt, ...(data.tags ?? [])].join(' ').toLowerCase())
+---
+<Blog view="Search">
+	<post-search data-index={JSON.stringify(index)} class="block mt-8">
+		<label for="query" class="sr-only">Search posts by title, summary or tag</label>
+		<input id="query" type="search" placeholder="Search titles, summaries, and tags…" class="w-full rounded-xl px-4 py-3 bg-base-100 border border-base-content/20" />
+		<p role="status" class="mt-4 text-sm text-base-content/70"></p>
+		<PostRows posts={posts} />
+		<noscript>Enable JavaScript to filter these posts.</noscript>
+	</post-search>
+</Blog>
+
+<script>
+	customElements.define('post-search', class extends HTMLElement {
+		connectedCallback() {
+			const input = this.querySelector('input')!
+			const rows = this.querySelectorAll('li')
+			const status = this.querySelector('[role="status"]')!
+			const index: string[] = JSON.parse(this.dataset.index!)
+			const filter = () => {
+				const terms = input.value.trim().toLowerCase().split(/\s+/)
+				let count = 0
+				rows.forEach((row, i) => {
+					row.hidden = !terms.every(term => index[i].includes(term))
+					if (!row.hidden) count++
+				})
+				status.textContent = count ? `${count} ${count === 1 ? 'post' : 'posts'}` : 'No matching posts. Try another keyword.'
+			}
+			input.oninput = filter
+			filter()
+		}
+	})
+</script>

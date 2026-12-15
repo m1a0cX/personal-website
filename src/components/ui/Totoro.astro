@@ -1,0 +1,165 @@
+---
+interface Props { motion?: 'walk' | 'turn' }
+const { motion = 'walk' } = Astro.props
+const turning = motion === 'turn'
+---
+<svg xmlns="http://www.w3.org/2000/svg" class={motion} viewBox="0 0 640 545" aria-hidden="true"
+  fill="#8b857a" stroke="#161411" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(90 -105)">
+    <g class="walker">
+      <ellipse cx="231" cy="622" rx="135" ry="13" fill="#716954" opacity=".17" stroke="none"/>
+      <g fill="#6c665d" stroke-width="4">
+        <path class="left-foot" d="M139 565Q122 580 116 607C111 627 155 627 177 618L193 583Z"/>
+        <path class="right-foot" d="M326 565Q345 583 349 607C354 627 309 627 287 618L271 583Z"/>
+      </g>
+
+      <g class="body">
+        {turning ? (
+          <g>
+            <path id="turn-silhouette" d="M80 353C110 267 164 236 231 236S354 266 386 365
+              C410 408 422 443 407 494Q398 532 372 550C330 599 269 618 207 609
+              Q145 602 94 552C70 526 43 475 52 435Q58 399 80 353Z"/>
+            <path fill="#645e55" stroke="none" d="M312 258Q374 300 373 401Q382 507 326 579
+              Q393 545 406 486Q427 418 375 347Q352 284 312 258Z"/>
+            <clipPath id="turn-clip"><use href="#turn-silhouette"/></clipPath>
+            <path class="ear" transform="translate(-80 0)" d="M216 257L215 240Q198 216 224 148Q231 130 238 148Q265 218 247 240L247 257"/>
+            <path class="ear" transform="translate(80 0)" d="M216 257L215 240Q198 216 224 148Q231 130 238 148Q265 218 247 240L247 257"/>
+          </g>
+        ) : (
+          <g>
+            <!-- The ears and body share a continuous outline. -->
+            <path d="M148 256L144 250L148 247L145 241C120 232 126 205 129 172Q130 151 136 148
+              C146 149 172 195 177 210Q183 230 169 239L171 248Q220 227 285 244L285 237
+              C261 224 275 197 289 171Q307 141 317 140C324 153 330 200 326 221Q323 236 306 238
+              L310 244L304 247L311 253C359 273 378 319 386 365C409 407 422 443 407 494
+              Q398 532 372 550C330 599 269 618 207 609Q145 602 94 552C70 526 43 475 52 435
+              Q58 399 80 353C94 316 107 277 148 256Z"/>
+            <path fill="#645e55" stroke="none" d="M136 152Q177 222 164 239Q186 230 170 199Q148 157 136 152
+              M320 161Q323 231 300 231Q309 254 296 259L292 304Q290 317 311 315
+              C371 301 374 384 349 442Q399 449 380 537C416 498 422 429 384 366
+              Q365 275 308 255L301 247L306 244L302 236Q337 236 320 161Z"/>
+          </g>
+        )}
+
+        <g clip-path={turning ? 'url(#turn-clip)' : undefined}>
+          <g class="belly" stroke-width="2.6">
+            <path fill="#f6f7e2" d="M93 550C64 480 126 397 232 396C339 394 397 478 376 542
+              C316 629 175 634 93 550Z"/>
+            <path fill="#e4dfbd" stroke="none" d="M121 574Q299 628 379 509L374 542
+              C316 623 195 628 121 574Z"/>
+            <path d="M140 458Q155 424 179 435C191 440 198 459 184 453Q168 446 151 460Q137 467 140 458Z
+              M206 444Q216 421 241 424Q259 425 266 444Q269 452 258 449Q239 435 215 450Q203 454 206 444Z
+              M278 446Q291 425 311 442C324 451 323 465 313 458Q297 446 283 452Q273 454 278 446Z
+              M117 498Q134 463 155 483Q169 501 153 496Q140 488 125 501Q115 506 117 498Z
+              M174 485Q195 454 217 480Q232 498 214 490Q202 478 183 490Q171 495 174 485Z
+              M249 485Q263 457 288 477Q305 497 289 491Q272 477 257 490Q245 496 249 485Z
+              M310 487Q327 462 350 492Q357 506 346 500Q332 490 317 494Q306 496 310 487Z"/>
+          </g>
+        </g>
+
+        <g class="eyes" stroke-width="2.8">
+          {[
+            { x: 159, y: 333, shape: 'M120 345C121 305 182 302 181 343C182 381 115 383 120 345Z' },
+            { x: 322, y: 332, shape: 'M284 343C285 303 346 302 346 343C345 382 282 381 284 343Z' },
+          ].map(({x, y, shape}) => (
+            <g class="eye">
+              <path fill="#fffeff" d={shape}/>
+              <g class="pupils" fill="#0b090a" stroke="none">
+                <circle cx={x} cy={y} r="13.5"/>
+                <circle fill="white" cx={x-4} cy={y-4} r="4.8"/>
+              </g>
+            </g>
+          ))}
+        </g>
+        <g class="nose">
+          <path fill="#0c0a09" stroke="none" d="M210 348C211 331 258 334 256 347C254 359 211 362 210 348Z"/>
+          <path fill="none" stroke-width="2.5" d="M207 334L212 324M215 330L219 326M223 329L226 326M232 329L234 327M241 329L244 327M249 330L255 330"/>
+        </g>
+        <g fill="none" stroke-width="3.6">
+          <path class="whiskers" d="M54 353Q83 356 109 373M12 378Q34 373 91 389M22 410Q58 402 89 403"/>
+          <path class="whiskers" d="M358 372Q375 361 403 353M357 385Q399 374 442 380M363 398Q394 398 435 407"/>
+        </g>
+
+        <g class="leaf" stroke-width="3">
+          <path fill="#81b547" d="M333 482Q341 282 319 201L325 197Q348 278 339 482Z"/>
+          <path fill="#8ab94f" d="M268 220C252 195 215 200 215 178C215 148 278 142 289 165
+            C321 140 377 139 386 163Q391 179 331 201Q306 214 268 220Z"/>
+          <path fill="#6e9840" d="M271 197C283 144 373 129 386 163Q392 179 331 201Q304 214 268 220"/>
+        </g>
+        <path class="arm" stroke-width="2.8" d="M96 429Q104 441 121 459C140 481 96 480 77 475"/>
+        <path class="arm" stroke-width="2.8" d="M361 431Q344 443 334 459C320 481 365 476 386 468"/>
+        {turning && (
+          <g class="tail" visibility="hidden">
+            <path fill="#756f67" d="M186 493C165 517 181 587 231 611C283 586 298 516 276 493Q231 457 186 493Z"/>
+            <path fill="#a7a196" stroke="none" d="M193 493Q223 472 263 491Q193 486 208 563Q175 517 193 493"/>
+          </g>
+        )}
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reverse the whole stride at each end. Each pass has eight steps and two short rests. */
+    .walk :is(.walker, .body, .left-foot, .right-foot, .leaf) {
+      animation: walk 4s linear -2s infinite alternate;
+    }
+    .walk .body {
+      transform-origin: 231px 610px;
+      animation-name: waddle;
+      animation-timing-function: ease-in-out;
+    }
+    .walk .left-foot { animation-name: left-step; }
+    .walk .right-foot { animation-name: right-step; }
+    .walk .leaf {
+      transform-origin: 337px 468px;
+      animation-name: sway;
+      animation-timing-function: ease-in-out;
+    }
+    .eyes {
+      transform-origin: 231px 343px;
+      animation: blink 5.3s ease-in-out infinite;
+    }
+    .walk .pupils { animation: look 8s ease-in-out -2s infinite; }
+  }
+
+  @keyframes walk {
+    0%, 10% { transform: translateX(-84px); }
+    90%, 100% { transform: translateX(84px); }
+  }
+  @keyframes waddle {
+    0%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 100% { transform: none; }
+    15%, 35%, 55%, 75% { transform: translateY(-10px) rotate(1.6deg); }
+    25%, 45%, 65%, 85% { transform: translateY(-10px) rotate(-1.6deg); }
+  }
+  @keyframes left-step {
+    0%, 10%, 30%, 50%, 70%, 90%, 100% { transform: translateX(-10.5px); }
+    15%, 35%, 55%, 75% { transform: translateY(-20px); }
+    20%, 40%, 60%, 80% { transform: translateX(10.5px); }
+  }
+  @keyframes right-step {
+    0%, 10%, 30%, 50%, 70%, 90%, 100% { transform: translateX(10.5px); }
+    20%, 40%, 60%, 80% { transform: translateX(-10.5px); }
+    25%, 45%, 65%, 85% { transform: translateY(-20px); }
+  }
+  @keyframes sway {
+    17%, 37%, 57%, 77% { transform: rotate(-2.5deg); }
+    27%, 47%, 67%, 87% { transform: rotate(2.5deg); }
+  }
+  @keyframes look {
+    3%, 49% { transform: none; }
+    53%, 99% { transform: translateX(-17px); }
+  }
+  @keyframes blink {
+    0%, 39%, 43%, 93%, 97%, 100% { transform: none; }
+    41%, 95% { transform: scaleY(.06); }
+  }
+</style>

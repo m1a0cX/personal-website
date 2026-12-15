@@ -1,0 +1,71 @@
+---
+import Layout from './Layout.astro'
+import TurningTotoro from '@/components/blog/TurningTotoro.astro'
+import { blogRoot } from '@/lib/blog'
+import { profile } from '@/settings'
+
+interface Props {
+	view?: 'Posts' | 'Archive' | 'Tags' | 'Search'
+	title?: string
+	description?: string
+}
+const intro = 'My notes on machine learning, computer vision, and the papers I read.'
+const { view, title, description = intro } = Astro.props
+const sections = [
+	['Posts', '1'], ['Archive', 'archive'], ['Tags', 'tags'], ['Search', 'search'],
+]
+const pageTitle = title ?? (view === 'Posts' ? 'Blog' : `${view} · Blog`)
+---
+<Layout title={`${pageTitle} · ${profile.fullName}`} description={description}>
+	<div class="journal">
+		{view && (
+			<header>
+				<div class="intro">
+					<h1>Blog</h1>
+					<p>{intro}</p>
+					<div class="mascot"><TurningTotoro /></div>
+				</div>
+				<nav aria-label="Blog">
+					{sections.map(([name, path]) => (
+						<a href={`${blogRoot}/${path}/`} aria-current={name === view ? 'page' : undefined}>
+							{name === 'Search' && (
+								<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+								</svg>
+							)}
+							{name}
+						</a>
+					))}
+				</nav>
+			</header>
+		)}
+		<slot />
+	</div>
+</Layout>
+
+<style>
+	.journal {
+		--ink: color-mix(in srgb, currentColor 50%, #648ce0);
+		--muted: color-mix(in srgb, currentColor 73%, transparent);
+		--rule: color-mix(in srgb, currentColor 14%, transparent);
+		width: min(100%, 48rem);
+		margin: 0 auto 3rem;
+		overflow-wrap: anywhere;
+	}
+	.intro { position: relative; padding-right: 10rem; }
+	.intro h1 { font-size: 2.5rem; font-weight: 750; line-height: 1.2; letter-spacing: -.035em; }
+	.intro p { margin-top: .65rem; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+	.mascot { position: absolute; right: 0; top: 50%; transform: translateY(-57%); width: 8rem; }
+	nav { margin-top: 1.6rem; display: flex; gap: clamp(.85rem, 4vw, 2rem); border-bottom: 1px solid var(--rule); }
+	nav a { display: flex; align-items: center; gap: .4rem; padding: .7rem 0; font-weight: 500; color: var(--muted); }
+	nav a:last-child { margin-left: auto; }
+	nav a[aria-current] { box-shadow: inset 0 -2px; font-weight: 650; }
+	nav a:hover, nav a[aria-current] { color: var(--ink); }
+	@media (max-width: 640px) {
+		.intro { padding-right: 6.75rem; }
+		.mascot { width: 5.75rem; }
+		.intro h1 { font-size: 2.1rem; }
+		nav { margin-top: 1rem; font-size: .9rem; }
+	}
+	@media (max-width: 370px) { nav svg { display: none; } }
+</style>

@@ -1,7 +1,9 @@
 ---
 title: "The Discovery of Radium"
+draft: true
 date: "1902-12-26"
-tags: ["Physics", "Research"]
+category: Physics
+tags: ["Variational Inference"]
 excerpt: "An account of the discovery of radium and its properties."
 ---
 

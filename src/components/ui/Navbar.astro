@@ -1,52 +1,137 @@
 ---
 import { Image } from 'astro:assets'
-import {profile} from '../../settings'
-import SocialIcons from './SocialIcons.astro'
+import { profile, template } from '@/settings'
 import ProfilePictures from '@/assets/profile_pictures.jpg'
-import { getCollection } from 'astro:content'
-import { template } from '@/settings'
+import SocialIcons from './SocialIcons.astro'
 
-const isBlogPopulated = await getCollection('blog').then(collection => collection.length > 0)
-
-const {fullName, title} = profile
+const { fullName, title } = profile
+const section = Astro.url.pathname.slice(template.base.length).split('/')[1]
+const links = [
+	{ label: 'Home', path: '', icon: 'M3 10 12 3l9 7v10H15v-7H9v7H3Z' },
+	{ label: 'Research', path: 'research', icon: 'M9 3h6m-5 0v7L4 19a1.3 1.3 0 0 0 1.2 2h13.6a1.3 1.3 0 0 0 1.2-2l-6-9V3M7 15q2-2 5 0t5 0' },
+	{ label: 'Papers', path: 'papers', icon: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14' },
+	{ label: 'CV', path: 'cv', icon: 'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h5' },
+]
+	.map(link => ({ ...link, active: section === link.path.split('/')[0] }))
 ---
-<aside
-	class='px-4 pt-4 h-screen w-[20rem] bg-base-200 text-base-content flex flex-col'
->
-	<div class='flex flex-col my-8 justify-between h-full'>
-		<div>
-			<div class='flex justify-center items-center flex-col'>
-				<Image
-					class='mask mask-circle size-44'
-					src={ProfilePictures}
-					alt={`Profile picture of ${fullName}`}
-				/>
-				<h1 class="text-lg font-black mt-8 hidden lg:block">{title} <span>{fullName}</span></h1>
-			</div>
-			<div class='mx-4 mt-16'>
-				<ul class='space-y-4 menu grow shrink menu-md overflow-y-auto'>
-					<li>
-                        <a href={`${template.base}/`} class='text-lg'>Home</a>
-					</li>
-					<li>
-                        <a href={`${template.base}/research`} class='text-lg'>Research</a>
-					</li>
-					<li>
-                        <a href={`${template.base}/papers`} class='text-lg'>Papers</a>
-					</li>
-					<li>
-                        <a href={`${template.base}/cv`} class='text-lg'>CV</a>
-                    </li>
-                    {isBlogPopulated &&
-					<li>
-                        <a href={`${template.base}/blog/1`} class='text-lg'>Blog</a>
-</li>
-                    }
-				</ul>
-			</div>
-		</div>
-		<div class='mx-4'>
-			<SocialIcons/>
+<aside class="sidebar flex flex-col lg:rounded-3xl">
+	<div class="identity flex flex-col items-center pt-10">
+		<Image
+			class="portrait size-36 rounded-full object-cover"
+			src={ProfilePictures}
+			alt={`Profile picture of ${fullName}`}
+		/>
+		<p class="mt-4 text-lg font-bold">{title} {fullName}</p>
+	</div>
+
+	<nav aria-label="Main" class="mx-5 my-9 space-y-1.5">
+		{links.map(({ label, path, icon, active }) => (
+			<a
+				href={`${template.base}/${path}`}
+				aria-current={active ? 'page' : undefined}
+				class="nav-link flex items-center gap-4 rounded-xl px-5 py-3 text-lg focus-visible:outline-offset-2"
+			>
+				<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+					stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+					<path d={icon} />
+				</svg>
+				{label}
+				{active && (
+					<svg class="ml-auto size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<g transform="rotate(18 12 12)">
+							<ellipse cx="5" cy="9" rx="2.4" ry="3.3"/>
+							<ellipse cx="12" cy="5.5" rx="2.5" ry="3.5"/>
+							<ellipse cx="19" cy="9" rx="2.4" ry="3.3"/>
+							<path d="M5 18Q12 5 19 18C21 25 14 21 12 21S3 25 5 18Z"/>
+						</g>
+					</svg>
+				)}
+			</a>
+		))}
+	</nav>
+
+	<div class="mt-auto">
+		<div class="moonlight" aria-hidden="true"></div>
+		<div class="socials px-6 pb-4">
+			<SocialIcons />
 		</div>
 	</div>
 </aside>
+
+<style>
+	.sidebar {
+		width: min(18rem, 88vw);
+		min-height: 100dvh;
+		overflow: hidden;
+		/* DaisyUI sets color-scheme for both the theme switch and saved themes. */
+		color: light-dark(#34415f, #dce6fa);
+		background-color: oklch(var(--b1));
+		/* Let the sky colour extend above the illustration on tall and short screens. */
+		background-image:
+			radial-gradient(ellipse 150% 12rem at 50% calc(100% - 13rem),
+				light-dark(#b2caf6, #55688d),
+				light-dark(#b2caf680, #55688d80) 54%,
+				transparent),
+			linear-gradient(light-dark(#faf9ff, #242e41), light-dark(#bfd4f4, #304364));
+		box-shadow:
+			inset 0 0 0 1px light-dark(#67789b18, #c4d8ff1f),
+			0 6px 22px light-dark(#46588712, #08102138);
+	}
+
+	.nav-link:is(:hover, :focus-visible), .socials :global(a:is(:hover, :focus-visible)) {
+		background-color: light-dark(#aabdec38, #b5ceff20);
+	}
+	.nav-link[aria-current] {
+		color: light-dark(#314878, #f2f6ff);
+		background-color: light-dark(#ffffffa6, #99beff38);
+		font-weight: 600;
+	}
+	.moonlight {
+		/* Trim only the sky at the sides, keeping the entire group in view. */
+		aspect-ratio: 9 / 7;
+		--illustration: url('../../assets/sidebar-moonlight.webp');
+		background: var(--illustration) center / cover no-repeat;
+		background-image:
+			linear-gradient(
+				light-dark(white, #536480),
+				light-dark(white, #9da6b9) 22%,
+				light-dark(white, #c8c6cc) 51%,
+				light-dark(white, #a4a6b4) 72%,
+				light-dark(white, #53617b)
+			),
+			var(--illustration);
+		background-blend-mode: multiply;
+		/* Ease into the sky and out through the treetops without tracing the figures. */
+		mask-image: linear-gradient(
+			transparent, rgb(0 0 0 / 22%) 6%, rgb(0 0 0 / 65%) 14%,
+			rgb(0 0 0 / 92%) 22%, black 30% 67%,
+			rgb(0 0 0 / 92%) 73%, rgb(0 0 0 / 65%) 81%,
+			rgb(0 0 0 / 22%) 90%, rgb(0 0 0 / 5%) 95%, transparent
+		);
+	}
+	.socials {
+		color: light-dark(#42537a, #c4d7f8);
+	}
+
+	@media (min-width: 1024px) {
+		.sidebar { min-height: calc(100dvh - 2rem); }
+	}
+	@media (max-height: 920px) {
+		.moonlight { aspect-ratio: 3 / 2; }
+		.identity { padding-top: 1.5rem; }
+		.identity :global(.portrait) { width: 7rem; height: 7rem; }
+		nav { margin-block: 1rem; }
+		.nav-link { padding-block: .625rem; }
+	}
+	@media (max-height: 780px) {
+		.identity { padding-top: 1rem; }
+		.identity :global(.portrait) { width: 6rem; height: 6rem; }
+		.identity p { margin-top: .5rem; }
+		nav { margin-block: .5rem; }
+		.nav-link { padding-block: .5rem; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.nav-link { transition: background-color .2s, transform .2s; }
+		.nav-link:hover { transform: translateX(3px); }
+	}
+</style>

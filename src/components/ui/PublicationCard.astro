@@ -1,32 +1,21 @@
 ---
+import { template } from "@/settings";
 import { highlightAuthor } from "@/lib/utils";
-interface Props {
-  title: string;
-  authors: string;
-  venue: string;
-  conference: string;
-  time: string;
-  thumbnail?: string;
-  links?: {
-    project?: string;
-    paper?: string;
-    code?: string;
-  };
-}
+import type { Publication as Props } from "@/types/cv";
 
 const { title, authors, venue, conference, time, thumbnail, links } =
   Astro.props;
 ---
 
-<div class="flex gap-6 items-start">
+<div class="flex flex-col sm:flex-row gap-6 items-start">
   <!-- Left: thumbnail -->
   {
     thumbnail && (
-      <div class="relative w-60 shrink-0">
+      <div class="relative w-60 max-w-full shrink-0">
         <img
-          src={thumbnail}
+          src={`${template.base}${thumbnail}`}
           alt={title}
-          class="w-full h-auto rounded-md border bg-white"
+          class="w-full h-auto max-h-48 object-cover object-top rounded-md border bg-white"
         />
 
         {conference && (
@@ -43,7 +32,7 @@ const { title, authors, venue, conference, time, thumbnail, links } =
   }
 
   <!-- Right: content -->
-  <div class="flex-1">
+  <div class="min-w-0 flex-1">
     <h3 class="text-xl font-semibold mb-2 leading-snug">
       {title}
     </h3>
@@ -56,49 +45,14 @@ const { title, authors, venue, conference, time, thumbnail, links } =
       {venue}, {time}.
     </p>
 
-    {
-      links && (
-        <div class="mt-1 flex gap-3 text-sm">
-          {links.project && (
-            <a
-              href={links.project}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-gray-900 hover:text-gray-800 transition-colors"
-            >
-              [Project]
-            </a>
-          )}
-          {links.paper && (
-            <a
-              href={links.paper}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-gray-900 hover:text-gray-800 transition-colors"
-            >
-              [Paper]
-            </a>
-          )}
-          {links.code && (
-            <a
-              href={links.code}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-gray-900 hover:text-gray-800 transition-colors"
-            >
-              [Code]
-            </a>
-          )}
-        </div>
-      )
-    }
-
-    <!-- {links && (
-      <div class="flex gap-3 text-sm">
-        {links.project && <a href={links.project} class="link">[Project]</a>}
-        {links.paper && <a href={links.paper} class="link">[Paper]</a>}
-        {links.code && <a href={links.code} class="link">[Code]</a>}
+    {links && (
+      <div class="mt-1 flex flex-wrap gap-3 text-sm">
+        {(['project', 'paper', 'code', 'dataset'] as const).map((key) => links[key] && (
+          <a href={links[key]} target="_blank" rel="noopener noreferrer" class="hover:underline">
+            [{key[0].toUpperCase() + key.slice(1)}]
+          </a>
+        ))}
       </div>
-    )} -->
+    )}
   </div>
 </div>

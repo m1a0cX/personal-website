@@ -1,0 +1,107 @@
+---
+import Totoro from '@/components/ui/Totoro.astro'
+---
+<turning-totoro class="block"><Totoro motion="turn" /></turning-totoro>
+
+<script>
+	// Project the features around the vertical axis, keeping the silhouette stationary.
+	function createPose(root: HTMLElement) {
+		const part = (selector: string) => root.querySelector<SVGElement>(selector)!
+		const body = part('.body')
+		const leaf = part('.leaf')
+		const tail = part('.tail')
+		const nose = part('.nose')
+		const belly = part('.belly')
+		const sides = [-1, 1].map((side, i) => ({
+			side,
+			foot: part(i ? '.right-foot' : '.left-foot'),
+			ear: root.querySelectorAll('.ear')[i],
+			eye: root.querySelectorAll('.eye')[i],
+			arm: root.querySelectorAll<SVGElement>('.arm')[i],
+			whiskers: root.querySelectorAll('.whiskers')[i],
+		}))
+
+		function place(el: Element, x: number, width = 1, pivot = 231) {
+			el.setAttribute('transform', `translate(${x} 0) scale(${width} 1) translate(${-pivot} 0)`)
+		}
+
+		function layer(el: SVGElement, front: boolean) {
+			if (front && el.parentNode !== body) {
+				const arm = sides.find(item => item.arm.parentNode === body)
+				body.insertBefore(el, el === leaf ? arm?.arm ?? null : null)
+			}
+			if (!front && el.parentNode === body) body.before(el)
+		}
+
+		return (angle: number) => {
+			const c = Math.cos(angle), s = Math.sin(angle)
+			const center = 231
+			for (const { side, foot, ear, eye, arm, whiskers } of sides) {
+				place(ear, center + side * 80 * c)
+				place(foot, center + side * 80 * c, 1, center + side * 80)
+
+				const depth = 128 * c - side * 82 * s
+				place(eye, center + side * 82 * c + 128 * s, Math.max(0, depth / 128), center + side * 82)
+				place(whiskers, center + side * 130 * c + 93 * s, .7 + .3 * Math.abs(c), center + side * 130)
+				whiskers.setAttribute('visibility', depth > 0 ? 'visible' : 'hidden')
+				place(arm, center + side * 129 * c + 125 * s, 1, center + side * 129)
+				layer(arm, 125 * c - side * 129 * s >= 0)
+			}
+			place(nose, center + 149 * s, Math.max(0, 1 + 4 * Math.min(0, c)))
+
+			// Clamp both edges of the belly at the horizon as it turns out of sight.
+			const sideAngle = Math.atan2(s, c)
+			const edge = (a: number) => 177 * Math.sin(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, a)))
+			const left = edge(sideAngle - 1), right = edge(sideAngle + 1)
+			place(belly, center + (left + right) / 2, (right - left) / 298)
+			place(leaf, center + 106 * c + 149 * s, 1, 337)
+			layer(leaf, 149 * c - 106 * s >= 0)
+			place(tail, center - 164 * s)
+			tail.setAttribute('visibility', 'visible')
+			layer(tail, c < 0)
+		}
+	}
+
+	customElements.define('turning-totoro', class extends HTMLElement {
+		private frame = 0
+		private timer = 0
+		private reduced = matchMedia('(prefers-reduced-motion: reduce)')
+		private pose!: (angle: number) => void
+
+		connectedCallback() {
+			this.pose = createPose(this)
+			this.reduced.addEventListener('change', this.start)
+			this.start()
+		}
+		disconnectedCallback() {
+			cancelAnimationFrame(this.frame)
+			clearTimeout(this.timer)
+			this.reduced.removeEventListener('change', this.start)
+		}
+		private start = () => {
+			cancelAnimationFrame(this.frame)
+			clearTimeout(this.timer)
+			this.pose(0)
+			if (this.reduced.matches) return
+			const turn = 2400, pause = 1000
+			const start = performance.now()
+			const animate = (now: number) => {
+				const elapsed = Math.max(0, now - start)
+				const cycle = Math.floor(elapsed / (turn + pause))
+				const phase = elapsed % (turn + pause)
+				if (phase >= turn) {
+					this.pose(0)
+					this.timer = window.setTimeout(() => {
+						this.frame = requestAnimationFrame(animate)
+					}, turn + pause - phase)
+					return
+				}
+				const t = phase / turn
+				const progress = t * t * (3 - 2 * t)
+				this.pose((cycle % 2 ? -1 : 1) * 2 * Math.PI * progress)
+				this.frame = requestAnimationFrame(animate)
+			}
+			this.frame = requestAnimationFrame(animate)
+		}
+	})
+</script>

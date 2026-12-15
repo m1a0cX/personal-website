@@ -2,9 +2,8 @@
 import Layout from "@/layouts/Layout.astro";
 import { publications } from "@/data/cv";
 import { highlightAuthor } from "@/lib/utils";
-import { template } from "@/settings";
+import { social } from "@/settings";
 
-const ALL_PAPERS = publications; // This will be replaced with dynamic data later
 ---
 
 <Layout title="Papers">
@@ -13,12 +12,12 @@ const ALL_PAPERS = publications; // This will be replaced with dynamic data late
 
     <div class="space-y-8">
       {
-        ALL_PAPERS.map((paper) => (
+        publications.map((paper) => (
           <div class="card bg-base-200">
             <div class="card-body">
               <h2 class="card-title text-xl">
                 <a
-                  href={template.base + paper.links.paper}
+                  href={paper.links.paper}
                   class="hover:text-accent"
                 >
                   {paper.title}
@@ -76,14 +75,10 @@ const ALL_PAPERS = publications; // This will be replaced with dynamic data late
       }
     </div>
 
-    <div class="flex justify-center mt-8">
-      <div class="join">
-        <button class="join-item btn btn-sm">«</button>
-        <button class="join-item btn btn-sm">1</button>
-        <button class="join-item btn btn-sm btn-active">2</button>
-        <button class="join-item btn btn-sm">3</button>
-        <button class="join-item btn btn-sm">»</button>
-      </div>
+    <div class="mt-8 text-center">
+      <a href={social.scholar} target="_blank" rel="noopener noreferrer">
+        View citations on Google Scholar
+      </a>
     </div>
   </div>
 </Layout>

@@ -75,32 +75,34 @@ export const settings = {
 
 To customize your website settings, modify the `settings.ts` file with your desired values. These settings will be used throughout your website to display the appropriate information.
 
-## Where to Find the Blog Collection and Where to Add New Blog Posts
+## Writing blog posts
 
-The blog collection is located in the `src/content/BlogPosts/` directory. Each blog post is a Markdown file with a `.md` extension. The blog posts are named sequentially (e.g., `post1.md`, `post2.md`, etc.).
-
-### Adding a New Blog Post
-
-1. Navigate to the `src/content/BlogPosts/` directory.
-2. Create a new Markdown file for your blog post (e.g., `post1.md`).
-3. Add the content of your blog post using Markdown syntax. Include frontmatter at the top of the file to define metadata such as title, date, and tags.
-
-### Example Blog Post (`post11.md`)
+Create a Markdown file in `src/content/BlogPosts/`. For example, save the following as `attention.md` and run `npm run dev` to preview it at `/blog/attention/`.
 
 ```markdown
 ---
-title: "New Blog Post"
-date: "2023-10-01"
-tags: ["research", "astro"]
-excerpt: "Some short paragraphs"
+title: "Scaled Dot-Product Attention"
+date: "2026-12-15"
+excerpt: "Why divide attention scores by the square root of the key dimension?"
+tags: ["Transformers"]
+draft: true
 ---
 
-# New Blog Post
+## Scaling the scores
 
-This is the content of the new blog post. Write your article here using Markdown syntax.
+For keys of dimension $d_k$, the scaling factor is $1/\sqrt{d_k}$.
+
+$$
+\mathrm{Attention}(Q,K,V) =
+\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$
 ```
 
-Once you have added the new blog post, it will be automatically included in the blog collection and displayed on the blog page of your website.
+Use `$...$` for inline math and put each `$$` delimiter on its own line for display math. KaTeX renders the formulas at build time. Keep the date in quotes and use a plain-text excerpt.
+
+Drafts appear with a **Draft** label during development. The RSS feed always excludes drafts. Run `npm run build` followed by `npm run preview` to check the public site without drafts. Set `draft: false` or remove the field to publish on the next deployment.
+
+Anyone with repository access can read committed drafts. Files in `public/` are always deployed.
 
 ## Deploy
 The template provides a workflow to deploy the website on Github pages as a static website.

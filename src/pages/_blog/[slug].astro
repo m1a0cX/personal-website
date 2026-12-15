@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content'
+import 'katex/dist/katex.min.css'
+import Blog from '@/layouts/Blog.astro'
+import PostMeta from '@/components/blog/PostMeta.astro'
+import { blogRoot, getPosts, postUrl, type Post } from '@/lib/blog'
+
+export async function getStaticPaths() {
+	const posts = await getPosts()
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[i - 1], older: posts[i + 1] },
+	}))
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props
+const { title, excerpt } = post.data
+const { Content, headings } = await render(post)
+const contents = headings.filter(({ depth }) => depth === 2 || depth === 3)
+const repeatedTitle = headings[0]?.depth === 1 && headings[0].text === title
+---
+<Blog title={title} description={excerpt}>
+	<article>
+		<header id="post-top">
+			<a class="back" href={`${blogRoot}/1/`}>← All posts</a>
+			<h1>{title}</h1>
+			<PostMeta post={post} />
+		</header>
+		{contents.length > 1 && (
+			<details open class="contents-box">
+				<summary>Table of contents</summary>
+				<nav aria-label="Table of contents">
+					{contents.map(({ depth, slug, text }) => (
+						<a href={`#${slug}`} class:list={{sub: depth === 3}}>{text}</a>
+					))}
+				</nav>
+			</details>
+		)}
+		<div class:list={['article-body prose max-w-none', { 'repeat-title': repeatedTitle }]}>
+			<Content />
+		</div>
+		<nav aria-label="Post navigation" class="post-end">
+			{older && <a href={postUrl(older)} rel="prev">← {older.data.title}</a>}
+			<a href="#post-top" class="shrink-0">Back to top ↑</a>
+			{newer && <a href={postUrl(newer)} rel="next">{newer.data.title} →</a>}
+		</nav>
+	</article>
+</Blog>
+
+<style>
+	header { margin-bottom: 2rem; scroll-margin-top: 2rem; }
+	h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.22; letter-spacing: -.03em; font-weight: 750; margin: 1.25rem 0 .9rem; text-wrap: balance; }
+	.back, .post-end { font-size: .95rem; color: var(--ink); font-weight: 550; }
+	a:hover { text-decoration: underline; text-underline-offset: .2em; }
+	.contents-box { background: #93aff517; border: 1px solid #93aff538; border-radius: .85rem; padding: .95rem 1.25rem; margin-bottom: 2rem; }
+	summary { font-weight: 650; cursor: pointer; }
+	summary::marker { color: var(--ink); }
+	.contents-box nav { margin-top: .65rem; }
+	.contents-box a { display: block; width: fit-content; padding: .2rem 0; color: var(--ink); }
+	.contents-box .sub { margin-left: 1.25rem; font-size: .95rem; }
+	.post-end { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+	.post-end a[rel] { flex: 1 1 12rem; }
+	.post-end a[rel=next] { text-align: right; }
+
+	.article-body {
+		font-size: clamp(1.03rem, 1.5vw, 1.125rem);
+		line-height: 1.85;
+		--tw-prose-body: inherit;
+		--tw-prose-headings: currentColor;
+		--tw-prose-bold: currentColor;
+		--tw-prose-links: var(--ink);
+		--tw-prose-code: var(--ink);
+		--tw-prose-quotes: currentColor;
+		--tw-prose-quote-borders: #93aff5;
+	}
+	.repeat-title > :global(h1:first-child) { display: none; }
+	.article-body :global(:is(h2,h3,h4)) { scroll-margin-top: 2rem; line-height: 1.35; margin-bottom: .65em; }
+	.article-body :global(a) { text-underline-offset: .2em; }
+	.article-body :global(:not(pre) > code) { padding: .15em .35em; background: #93aff51f; border-radius: .3em; }
+	.article-body :global(code::before), .article-body :global(code::after) { content: none; }
+	.article-body :global(pre), .article-body :global(table) { overflow-x: auto; }
+	.article-body :global(table) { display: block; }
+	.article-body :global(.katex) { font-size: 1.08em; overflow-wrap: normal; }
+	.article-body :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding: .45em 0; }
+	.article-body :global(blockquote) { background: #93aff510; padding: .25rem 1.25rem; font-style: normal; }
+	.article-body :global(img) { margin-inline: auto; border-radius: .55rem; }
+</style>

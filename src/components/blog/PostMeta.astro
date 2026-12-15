@@ -1,0 +1,20 @@
+---
+import { blogRoot, formatDate, readingMinutes, tagId, type Post } from '@/lib/blog'
+
+interface Props { post: Post }
+const { post } = Astro.props
+const { date, tags = [] } = post.data
+---
+<div class="meta">
+	{post.data.draft && <span class="draft">Draft</span>}
+	<time datetime={date}>{formatDate(date)}</time>
+	<span aria-hidden="true">·</span>
+	<span>{readingMinutes(post.body)} min read</span>
+	{tags.map(tag => <a href={`${blogRoot}/tags/#${encodeURIComponent(tagId(tag))}`}>#{tag}</a>)}
+</div>
+<style>
+	.draft { color: var(--ink); background: #93aff52b; border-radius: .35rem; padding: .1rem .45rem; font-weight: 600; }
+	.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .65rem; color: var(--muted); font-size: .9rem; }
+	a { color: var(--ink); position: relative; }
+	a:hover { text-decoration: underline; text-underline-offset: .2em; }
+</style>

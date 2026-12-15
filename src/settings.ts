@@ -1,10 +1,25 @@
 export const profile = {
 	fullName: 'Chenxuan Miao',
+	chineseName: '缪晨轩',
 	title: '',
-	institute: 'Zhejiang University',
+	institute: 'The University of Hong Kong (HKU)',
 	author_name: 'Chenxuan Miao', // Author name to be highlighted in the papers section
 	research_areas: [
-		{ title: 'Video Generation', description: 'Brief description of the research interest', field: 'physics' },
+		{
+			title: 'Video Generation',
+			description: 'How can we generate realistic motion while keeping objects consistent across frames?',
+			field: 'computer-science',
+		},
+		{
+			title: 'Video Editing',
+			description: 'How can we remove an object along with its shadows and reflections throughout a video?',
+			field: 'computer-science',
+		},
+		{
+			title: 'World Models',
+			description: 'How can 3D scene geometry guide a model as it predicts how traffic will move?',
+			field: 'computer-science',
+		},
 	],
 }
 
@@ -24,18 +39,18 @@ export const social = {
 }
 
 export const template = {
-	website_url: 'https://localhost:4321', // Astro needs to know your site’s deployed URL to generate a sitemap. It must start with http:// or https://
+	website_url: 'https://m1a0cx.github.io', // Astro needs to know your site’s deployed URL to generate a sitemap. It must start with http:// or https://
 	menu_left: false,
 	transitions: true,
 	lightTheme: 'light', // Select one of the Daisy UI Themes or create your own
 	darkTheme: 'dark', // Select one of the Daisy UI Themes or create your own
 	excerptLength: 200,
 	postPerPage: 5,
-    base: '' // Repository name starting with /
+	base: '/personal-website',
 }
 
 export const seo = {
 	default_title: 'μ-Space',
-	default_description: 'Astro Academia is a template for academic websites.',
-	default_image: '/images/astro-academia.png',
+	default_description: 'Chenxuan Miao, PhD student at The University of Hong Kong working on video generation and editing.',
+	default_image: `${template.base}/publications/rose.png`,
 }

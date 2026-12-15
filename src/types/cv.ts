@@ -33,6 +33,7 @@ export interface Publication {
     project?: string
     paper?: string
     code?: string
+    dataset?: string
   }
 }
 

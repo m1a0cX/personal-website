@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import Blog from '@/layouts/Blog.astro'
+import PostMeta from '@/components/blog/PostMeta.astro'
+import { getPosts, postUrl, type Post } from '@/lib/blog'
+import { trimExcerpt } from '@/lib/utils'
+import { template } from '@/settings'
+
+export const getStaticPaths = (async ({ paginate }) =>
+	paginate(await getPosts(), { pageSize: template.postPerPage })
+) satisfies GetStaticPaths
+
+interface Props { page: Page<Post> }
+const { page } = Astro.props
+---
+<Blog view="Posts">
+	{page.data.map(post => (
+		<article>
+			<h2>
+				<a href={postUrl(post)}>
+					{post.data.title}
+					<span aria-hidden="true">→</span>
+				</a>
+			</h2>
+			<p>{trimExcerpt(post.data.excerpt)}</p>
+			<PostMeta post={post} />
+		</article>
+	))}
+	{page.lastPage > 1 && (
+		<nav aria-label="Blog pages" class="flex justify-between mt-8">
+			{page.url.prev && <a href={page.url.prev} rel="prev">← Newer posts</a>}
+			{page.url.next && <a href={page.url.next} rel="next" class="ml-auto">Older posts →</a>}
+		</nav>
+	)}
+</Blog>
+
+<style>
+	article { position: relative; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+	h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); line-height: 1.35; font-weight: 700; letter-spacing: -.02em; }
+	h2 a { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; }
+	h2 a::after { content: ''; position: absolute; inset: 0; }
+	h2 span { color: var(--ink); font-weight: 400; }
+	article:hover h2, nav a { color: var(--ink); }
+	p { line-height: 1.75; margin: .65rem 0 1rem; font-size: 1.05rem; }
+</style>

@@ -1,0 +1,36 @@
+---
+import Blog from '@/layouts/Blog.astro'
+import PostRows from '@/components/blog/PostRows.astro'
+import { getPosts, tagId, type Post } from '@/lib/blog'
+
+const groups = new Map<string, Post[]>()
+for (const post of await getPosts()) {
+	for (const tag of new Set(post.data.tags)) {
+		if (!groups.has(tag)) groups.set(tag, [])
+		groups.get(tag)!.push(post)
+	}
+}
+const tags = [...groups].sort(([a], [b]) => a.localeCompare(b))
+---
+<Blog view="Tags">
+	{!tags.length && <p class="mt-8">No tags yet.</p>}
+	{tags.length > 1 && (
+		<nav aria-label="Topics" class="mt-6 flex flex-wrap gap-3">
+			{tags.map(([tag, posts]) => (
+				<a href={`#${encodeURIComponent(tagId(tag))}`}>{tag} <span>{posts.length}</span></a>
+			))}
+		</nav>
+	)}
+	{tags.map(([tag, posts]) => (
+		<section id={tagId(tag)} class="mt-8 scroll-mt-8">
+			<h2 class="text-xl font-semibold">#{tag}</h2>
+			<PostRows posts={posts} />
+		</section>
+	))}
+</Blog>
+<style>
+	nav a { background: #93aff526; border-radius: .5rem; padding: .4rem .75rem; }
+	nav a:hover { background: #93aff54d; }
+	nav span { margin-left: .35rem; color: var(--muted); }
+	h2 { color: var(--ink); }
+</style>
