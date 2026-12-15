@@ -7,17 +7,17 @@ export const profile = {
 	research_areas: [
 		{
 			title: 'Video Generation',
-			description: 'How can we generate realistic motion while keeping objects consistent across frames?',
+			description: 'How can we control camera and subject motion in long videos while preserving character identity and scene geometry across shots?',
 			field: 'computer-science',
 		},
 		{
 			title: 'Video Editing',
-			description: 'How can we remove an object along with its shadows and reflections throughout a video?',
+			description: 'How can we edit a video’s appearance, lighting, or motion over multiple rounds while preserving earlier edits and unrelated details?',
 			field: 'computer-science',
 		},
 		{
 			title: 'World Models',
-			description: 'How can 3D scene geometry guide a model as it predicts how traffic will move?',
+			description: 'How can models learn 3D structure and physical dynamics from video to predict how a scene will evolve under different actions?',
 			field: 'computer-science',
 		},
 	],
